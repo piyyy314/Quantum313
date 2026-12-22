@@ -1,39 +1,44 @@
-name: Deploy to GitHub Pages
+name: Deploy Quantum313 Static Frontend to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: quantum313-pages-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
-    concurrency: ci-${{ github.ref }}
+    name: Build and publish static frontend
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: 20
+          node-version: '20'
           cache: npm
 
-      - name: Install Dependencies
-        run: npm ci || npm install
+      - name: Install locked dependencies
+        run: npm ci
 
-      - name: Build Application
+      - name: Build frontend and server bundle
         run: npm run build
         env:
           VITE_APP_ENV: production
 
-      - name: Deploy static files to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Publish static frontend only
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist/client
+          force_orphan: true

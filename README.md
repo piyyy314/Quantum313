@@ -1,11 +1,11 @@
-<div align="center">
-
 # ⟁ QUANTUM313 // FORENSIC SYSTEMS WORKBENCH
 
 **THREAT HUNTING · EVIDENCE ANALYSIS · CRYPTOGRAPHIC EXPERIMENTS**
 
 [![CI](https://github.com/piyyy314/Quantum313/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/Quantum313/actions/workflows/ci.yml)
 [![GitHub Pages](https://github.com/piyyy314/Quantum313/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/piyyy314/Quantum313/actions/workflows/deploy.yml)
+[![Node.js 20 / 22](https://img.shields.io/badge/Node.js-20%20%7C%2022-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
+[![Simulation scope](https://img.shields.io/badge/scope-research%20%2F%20simulation-lightgrey.svg?style=for-the-badge)](#deployment-boundary)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16a34a.svg?style=for-the-badge)](LICENSE)
 [![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
 [![Vite 6](https://img.shields.io/badge/Vite-6-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
@@ -13,25 +13,26 @@
 
 *A browser-based forensic and threat-hunting workbench with a GitHub Pages frontend and a separate server-side development surface.*
 
-**Deployment boundary:** GitHub Pages serves static frontend assets only. Server-side APIs, secrets, local AI, and persistent evidence storage require a separately secured backend; browser-only demonstrations are not production security controls.
+## Deployment boundary
+
+GitHub Pages serves static frontend assets only. Server-side APIs, secrets, local AI, and persistent evidence storage require a separately secured backend. UI panels for kernel telemetry, hardware enclaves, cryptographic workflows, and AI providers must not be treated as live integrations, verified controls, or production security evidence without a tested adapter and provenance record.
 
 [Open the GitHub Pages site](https://piyyy314.github.io/Quantum313/)
 
-</div>
 
 ---
 
 ## 🌟 Overview
 
-**Aegis** is an advanced tactical cybersecurity suite engineered for static code heuristics, real-time eBPF kernel telemetry auditing, Hardware TEE enclave simulation, and cryptographic threat intelligence preservation. 
+**Aegis** is a browser-based cybersecurity research workbench for static-code analysis concepts, forensic workflow visualization, Hardware TEE simulation, and cryptographic threat-intelligence experiments. Real-time eBPF kernel telemetry and hardware-backed attestation are not established by the frontend alone. 
 
-Operating strictly under a **zero-trust, privacy-first offline architecture**, Aegis ensures that no proprietary source codes, payloads, or forensic logs leave the investigator's local workstation. The platform natively routes AI coprocessor tasks to a local **Ollama** daemon (running on `localhost:11434`), falling back to optional server-side Gemini coprocessors or offline heuristic rules engines.
+The project expresses a **local-first, least-data design intent**, but this is not a verified offline guarantee. Ollama and any cloud AI provider must be configured separately; enabling a cloud provider can transmit prompts or analysis data outside the workstation. Review server-side routes and data handling before using sensitive evidence.
 
 ---
 
 ## 🚀 Architectural Core Modules
 
-Aegis delivers 20+ integrated defensive and offensive cyber engineering modules:
+The interface groups its research and demonstration modules into the following areas:
 
 | Module | Engine / Specification | Functionality |
 | :--- | :--- | :--- |
@@ -40,7 +41,7 @@ Aegis delivers 20+ integrated defensive and offensive cyber engineering modules:
 | **Multi-Format Exporter** | STIX 2.1, CEF, Syslog RFC 5424, CSV | Standardized export pipeline compatible with Splunk, Elastic, QRadar, Microsoft Sentinel, and MISP. |
 | **Z3 SMT Solver** | Symbolic Execution (Bitvectors & Arrays) | Computes condition path satisfiability to discover buffer overflows, integer wraparound, and auth bypasses. |
 | **Hardware TEE Enclave** | Intel SGX & AMD SEV Simulator | Generates attestation measurements (`MRENCLAVE`, `MRSIGNER`), local key sealing, and enclave quotas. |
-| **eBPF Sandbox Tracer** | Kernel Ring-Buffer Tracepoints | Detects unauthorized syscalls (`sys_execve`, `sys_openat` on `/etc/shadow`), PPID exfiltration, and socket spawns. |
+| **eBPF Sandbox Tracer** | Kernel Ring-Buffer Tracepoint Concepts | Visualizes eBPF-style event concepts; a live kernel sensor/adapter is not established by the frontend. |
 | **YARA Rule Compiler** | Pattern Matcher & Byte Scanner | Compiles hex byte strings and regular expressions against incoming binaries and memory dumps. |
 | **AST Vulnerability Scanner**| Abstract Syntax Tree Heuristics | Scans Python/JS source code for CWE-78 (Command Injection), CWE-89 (SQLi), and CWE-502 (Deserialization). |
 | **Shannon Entropy Analyzer** | Byte Frequency Distribution | Computes Shannon entropy byte-by-byte to detect packers, cryptographic blobs, and encrypted shellcode. |
@@ -59,8 +60,8 @@ The **Threat Archive Vault** provides investigators with durable local storage p
   - Categorizes records by Tactics: *Initial Access (TA0001)*, *Execution (TA0002)*, *Privilege Escalation (TA0004)*, *Defense Evasion (TA0005)*, *Credential Access (TA0006)*, *Command and Control (TA0011)*.
 - **Threat Hunter Regex Mode**:
   - Toggle full regex query mode (`/pattern/flags`) to hunt specific syscalls or IP ranges.
-- **Investigator Chain of Custody & Evidence Locker**:
-  - Immutable audit trail recording investigator IDs, timestamps, and action descriptions.
+- **Investigator Evidence Locker**:
+  - Local audit-trail presentation for investigator IDs, timestamps, and action descriptions; this is not independently tamper-proof evidence storage.
   - Cryptographic SHA-256 evidence seal calculated across payload content and timestamp.
 - **Visual Cryptographic DNA Fingerprint**:
   - 64-hexadecimal-block grid representing the SHA-256 integrity hash of `localStorage.getItem('aegis_threat_archive')`.
