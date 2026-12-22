@@ -1,32 +1,21 @@
-# 🛡️ AEGIS Advanced Cyber Forensic & Threat Hunting Suite
-
-```
-  █████╗ ███████╗ ██████╗ ██╗███████╗    ██╗   ██╗███╗   ███╗███╗   ███╗
- ██╔══██╗██╔════╝██╔════╝ ██║██╔════╝    ██║   ██║████╗ ████║████╗ ████║
- ███████║█████╗  ██║  ███╗██║███████╗    ██║   ██║██╔████╔██║██╔████╔██║
- ██╔══██║██╔══╝  ██║   ██║██║╚════██║    ╚██╗ ██╔╝██║╚██╔╝██║██║╚██╔╝██║
- ██║  ╚═╝███████╗╚██████╔╝██║███████║     ╚████╔╝ ██║ ╚═╝ ██║██║ ╚═╝ ██║
- ╚═╝     ╚══════╝ ╚═════╝ ╚═╝╚══════╝      ╚═══╝  ╚═╝     ╚═╝╚═╝     ╚═╝
-       Kernel Sandboxing • Enclave Attestation • Heuristic AST • Forensic Ledger
-```
-
 <div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19.0-61dafb.svg?logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.2-646CFF.svg?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind-4.1-38bdf8.svg?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![CodeQL: Zero Alerts](https://img.shields.io/badge/CodeQL-Zero_Alerts_Verified-brightgreen.svg?logo=github&logoColor=white)](https://codeql.github.com/)
-[![Rate Limiting: CWE-770 Hardened](https://img.shields.io/badge/OWASP-Rate_Limited_(CWE--770)-success.svg)](https://owasp.org/)
-[![Crypto: AES-256-CBC / SHA-256](https://img.shields.io/badge/Crypto-AES--256_|_SHA--256-blue.svg?logo=shield&logoColor=white)](https://csrc.nist.gov/)
-[![STIX 2.1 / CEF Compliant](https://img.shields.io/badge/Threat_Intel-STIX_2.1_|_CEF_|_Syslog-orange.svg)](https://oasis-open.github.io/cti-documentation/stix/intro)
-[![Local AI: Ollama Offline](https://img.shields.io/badge/Local_AI-Ollama_100%25_Offline-blueviolet.svg?logo=ollama&logoColor=white)](https://ollama.ai)
-[![Unit Tests: Vitest](https://img.shields.io/badge/Tests-Vitest_Passing-brightgreen.svg?logo=vitest&logoColor=white)](https://vitest.dev)
+# ⟁ QUANTUM313 // FORENSIC SYSTEMS WORKBENCH
 
-**Enterprise-grade client-side offline security sandbox, hardware enclave simulator, and persistent forensic ledger for incident response & threat hunters.**
+**THREAT HUNTING · EVIDENCE ANALYSIS · CRYPTOGRAPHIC EXPERIMENTS**
 
-[Key Features](#-architectural-core-modules) • [Threat Archive & Forensics](#-threat-archive--evidence-vault) • [Hardening & Rate Limiting](#-security-hardening--codeql-remediation) • [Quickstart](#-quickstart--installation) • [License](#-license)
+[![CI](https://github.com/piyyy314/Quantum313/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/Quantum313/actions/workflows/ci.yml)
+[![GitHub Pages](https://github.com/piyyy314/Quantum313/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/piyyy314/Quantum313/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a.svg?style=for-the-badge)](LICENSE)
+[![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
+[![Vite 6](https://img.shields.io/badge/Vite-6-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
+[![TypeScript 5.8](https://img.shields.io/badge/TypeScript-5.8-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+
+*A browser-based forensic and threat-hunting workbench with a GitHub Pages frontend and a separate server-side development surface.*
+
+**Deployment boundary:** GitHub Pages serves static frontend assets only. Server-side APIs, secrets, local AI, and persistent evidence storage require a separately secured backend; browser-only demonstrations are not production security controls.
+
+[Open the GitHub Pages site](https://piyyy314.github.io/Quantum313/)
 
 </div>
 

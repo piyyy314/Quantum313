@@ -6,6 +6,10 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     base: './',
+    build: {
+      // Keep browser assets separate from the server bundle for GitHub Pages.
+      outDir: 'dist/client',
+    },
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
