@@ -762,7 +762,7 @@ Stay dense, modern, and detailed. Do NOT include markdown code-block wraps aroun
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), "dist");
+    const distPath = path.join(process.cwd(), "dist", "client");
     // Explicit rate limiter on file system operations to prevent Denial of Service (CWE-770, CWE-400)
     app.use(staticFileLimiter);
     app.use(express.static(distPath));
