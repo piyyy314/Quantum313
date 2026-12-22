@@ -13,7 +13,9 @@
 
 *A browser-based forensic and threat-hunting workbench with a GitHub Pages frontend and a separate server-side development surface.*
 
-**Deployment boundary:** GitHub Pages serves static frontend assets only. Server-side APIs, secrets, local AI, and persistent evidence storage require a separately secured backend. UI panels for kernel telemetry, hardware enclaves, cryptographic workflows, and AI providers must not be treated as live integrations, verified controls, or production security evidence without a tested adapter and provenance record.
+## Deployment boundary
+
+GitHub Pages serves static frontend assets only. Server-side APIs, secrets, local AI, and persistent evidence storage require a separately secured backend. UI panels for kernel telemetry, hardware enclaves, cryptographic workflows, and AI providers must not be treated as live integrations, verified controls, or production security evidence without a tested adapter and provenance record.
 
 [Open the GitHub Pages site](https://piyyy314.github.io/Quantum313/)
 
