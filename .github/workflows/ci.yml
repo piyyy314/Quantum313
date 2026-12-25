@@ -34,6 +34,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm audit fix --package-lock-only --ignore-scripts --no-audit --no-fund
           if git diff --quiet -- package-lock.json; then
             echo "package-lock.json is already synchronized"
             exit 0
