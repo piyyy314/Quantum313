@@ -262,7 +262,6 @@ export default function ThreatArchive() {
   // Filtering and Searching parameters
   const [searchQuery, setSearchQuery] = useState('');
   const [isRegexMode, setIsRegexMode] = useState(false);
-  const [regexError, setRegexError] = useState<string | null>(null);
   const [categoryFilters, setCategoryFilters] = useState<string[]>(['ebpf', 'ast']);
   const [severityFilters, setSeverityFilters] = useState<string[]>(['low', 'medium', 'high']);
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
@@ -602,26 +601,27 @@ export default function ThreatArchive() {
     }
   };
 
+  // Purely compile regex query outside filtering to avoid setState during render
+  const { regexObj, regexError } = useMemo(() => {
+    if (!searchQuery || !isRegexMode) {
+      return { regexObj: null as RegExp | null, regexError: null as string | null };
+    }
+    try {
+      let pattern = searchQuery;
+      let flags = 'i';
+      if (searchQuery.startsWith('/') && searchQuery.lastIndexOf('/') > 0) {
+        const lastSlash = searchQuery.lastIndexOf('/');
+        pattern = searchQuery.substring(1, lastSlash);
+        flags = searchQuery.substring(lastSlash + 1) || 'i';
+      }
+      return { regexObj: new RegExp(pattern, flags), regexError: null as string | null };
+    } catch (err: any) {
+      return { regexObj: null as RegExp | null, regexError: err.message || "Invalid regular expression" };
+    }
+  }, [searchQuery, isRegexMode]);
+
   // Process search filters with advanced date range and regex sorting
   const filteredThreats = useMemo(() => {
-    let regexObj: RegExp | null = null;
-    setRegexError(null);
-
-    if (searchQuery && isRegexMode) {
-      try {
-        let pattern = searchQuery;
-        let flags = 'i';
-        if (searchQuery.startsWith('/') && searchQuery.lastIndexOf('/') > 0) {
-          const lastSlash = searchQuery.lastIndexOf('/');
-          pattern = searchQuery.substring(1, lastSlash);
-          flags = searchQuery.substring(lastSlash + 1) || 'i';
-        }
-        regexObj = new RegExp(pattern, flags);
-      } catch (err: any) {
-        setRegexError(err.message || "Invalid regular expression");
-        regexObj = null;
-      }
-    }
 
     const filtered = threats.filter(t => {
       // 1. Date window match
@@ -684,6 +684,7 @@ export default function ThreatArchive() {
     threats, 
     searchQuery, 
     isRegexMode, 
+    regexObj,
     categoryFilters, 
     severityFilters, 
     statusFilter, 

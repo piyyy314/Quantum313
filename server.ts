@@ -756,8 +756,29 @@ Stay dense, modern, and detailed. Do NOT include markdown code-block wraps aroun
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
+    const hmrDisabled = process.env.DISABLE_HMR === "true";
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: hmrDisabled ? false : { server, path: "/__vite_hmr" },
+        ws: hmrDisabled ? false : undefined,
+      },
+      plugins: hmrDisabled
+        ? [
+            {
+              name: "disable-vite-client-ws",
+              transform(code, id) {
+                if (id.includes("vite/dist/client/client.mjs")) {
+                  return code.replace(
+                    "await wsTransport.connect(handlers);",
+                    "return;"
+                  );
+                }
+              },
+            },
+          ]
+        : [],
       appType: "spa",
     });
     app.use(vite.middlewares);
